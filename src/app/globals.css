@@ -31,7 +31,7 @@ body { background: var(--canvas); color: var(--text); font-family: "DM Sans", Ar
 
 #hero { isolation: isolate; overflow: hidden; }
 #hero > :not(.terminal-backdrop) { position: relative; z-index: 1; }
-.terminal-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; user-select: none; }
+.terminal-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(to bottom, transparent, black 110px); mask-image: linear-gradient(to bottom, transparent, black 110px); }
 .terminal-column { position: absolute; width: min(42vw, 520px); display: flex; flex-direction: column; gap: 12px; color: rgba(247, 247, 248, 0.13); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 12px; letter-spacing: 0.02em; line-height: 1.45; white-space: nowrap; }
 .terminal-column--left { left: -7%; top: -38%; animation: terminal-rise 24s linear infinite; }
 .terminal-column--right { right: -10%; bottom: -42%; color: rgba(255, 79, 154, 0.16); animation: terminal-fall 28s linear infinite; }

@@ -34,9 +34,9 @@ export default function Nav() {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        background: scrolled ? "rgba(11,11,13,0.94)" : "transparent",
+        background: scrolled ? "rgba(11,11,13,0.94)" : "rgba(11,11,13,0.55)",
         borderBottom: scrolled ? "1px solid #2A2A30" : "1px solid transparent",
-        backdropFilter: scrolled ? "blur(18px)" : "none",
+        backdropFilter: "blur(14px)",
         transition: "all 0.4s ease",
       }}
     >
