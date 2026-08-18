@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteUrl = "https://bernadesportfolio.vercel.app";
+const title = "Stephanie Bernades — Software Engineer";
+const description =
+  "CS student at Hunter College, CUNY. Backend engineer focused on cloud infrastructure & distributed systems.";
+
 export const metadata: Metadata = {
-  title: "Stephanie Bernades — Software Engineer",
-  description:
-    "CS student at Hunter College, CUNY. Building scalable systems and thoughtful interfaces. Seeking Summer 2026 internships in New York.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
   openGraph: {
-    title: "Stephanie Bernades — Software Engineer",
-    description: "CS student at Hunter College. AWS-certified. Building scalable systems and thoughtful interfaces.",
+    title,
+    description,
     type: "website",
+    url: siteUrl,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
   },
 };
 

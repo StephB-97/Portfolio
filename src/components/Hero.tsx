@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { personal } from "@/data/content";
 
 /* ── Inline SVG icons — no extra library needed ── */
@@ -18,18 +19,41 @@ const IconGitHub = () => (
   </svg>
 );
 
-/* LeetCode doesn't have a standard Feather icon — using a clean custom path */
-const IconLeetCode = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
-  </svg>
-);
-
 const socialLinks = [
   { href: personal.linkedin, label: "LinkedIn",  Icon: IconLinkedIn },
   { href: personal.github,   label: "GitHub",    Icon: IconGitHub   },
-  { href: personal.leetcode, label: "LeetCode",  Icon: IconLeetCode },
 ];
+
+const terminalLines = [
+  "$ initializing portfolio.system",
+  "[ok] loading engineering profile",
+  "[ok] verifying build artifacts",
+  "aws.eventbridge → handler registered",
+  "postgresql://connection established",
+  "git push origin main",
+  "CI pipeline: passed ✓",
+  "deploying cloud-native service...",
+  "status: operational",
+  "latency: 42ms",
+  "typecheck: no errors found",
+  "system.design / data / infrastructure",
+];
+
+function TerminalBackdrop() {
+  const repeatedLines = [...terminalLines, ...terminalLines, ...terminalLines];
+
+  return (
+    <div className="terminal-backdrop" aria-hidden="true">
+      <div className="terminal-scan" />
+      <div className="terminal-column terminal-column--left">
+        {repeatedLines.map((line, index) => <span key={`left-${index}`} className={index % 5 === 0 ? "terminal-line--accent" : ""}>{line}</span>)}
+      </div>
+      <div className="terminal-column terminal-column--right">
+        {repeatedLines.map((line, index) => <span key={`right-${index}`} className={index % 4 === 0 ? "terminal-line--accent" : ""}>{line}</span>)}
+      </div>
+    </div>
+  );
+}
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
@@ -47,27 +71,31 @@ export default function Hero() {
         justifyContent: "center",
         textAlign: "center",
         position: "relative",
-        borderBottom: "1px solid #1A1A18",
+        borderBottom: "1px solid #2A2A30",
       }}
     >
+      <TerminalBackdrop />
       {/* Photo circle */}
       <div
         style={{
-          width: 120, height: 120,
+          width: "clamp(156px, 17vw, 200px)", height: "clamp(156px, 17vw, 200px)",
           borderRadius: "50%",
           overflow: "hidden",
-          border: "1px solid #2A2820",
+          border: "1px solid #3A3A42",
           marginBottom: "36px",
           opacity: mounted ? 1 : 0,
           transform: mounted ? "scale(1)" : "scale(0.92)",
           transition: "opacity 0.9s ease 0.1s, transform 0.9s ease 0.1s",
           flexShrink: 0,
-          background: "#141410",
+          background: "#151518",
         }}
       >
-        <img
+        <Image
           src={personal.photo}
           alt={personal.name}
+          width={400}
+          height={400}
+          priority
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
           onError={(e) => {
             const t = e.currentTarget;
@@ -76,7 +104,7 @@ export default function Hero() {
               t.parentElement.style.display = "flex";
               t.parentElement.style.alignItems = "center";
               t.parentElement.style.justifyContent = "center";
-              t.parentElement.innerHTML = `<span style="font-family:'Cormorant SC',serif;font-size:32px;color:#C4965A;font-weight:500">${personal.initials}</span>`;
+              t.parentElement.innerHTML = `<span style="font-family:Arial,sans-serif;font-size:42px;color:#FF4F9A;font-weight:700">${personal.initials}</span>`;
             }
           }}
         />
@@ -85,12 +113,12 @@ export default function Hero() {
       {/* Name */}
       <h1
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Playfair Display', Georgia, serif",
           fontSize: "clamp(44px, 6vw, 80px)",
           fontWeight: 500,
           letterSpacing: "0.04em",
           lineHeight: 1.08,
-          color: "#F0EDE6",
+          color: "#F7F7F8",
           marginBottom: "18px",
           opacity: mounted ? 1 : 0,
           transform: mounted ? "translateY(0)" : "translateY(20px)",
@@ -103,12 +131,12 @@ export default function Hero() {
       {/* Role */}
       <p
         style={{
-          fontFamily: "'Cormorant SC', serif",
+          fontFamily: "'DM Sans', Arial, sans-serif",
           fontSize: "14px",
           fontWeight: 500,
-          letterSpacing: "0.22em",
-          color: "#C4965A",
-          textTransform: "uppercase",
+          letterSpacing: "0.04em",
+          color: "#FF4F9A",
+          textTransform: "none",
           marginBottom: "24px",
           opacity: mounted ? 1 : 0,
           transform: mounted ? "translateY(0)" : "translateY(16px)",
@@ -121,10 +149,10 @@ export default function Hero() {
       {/* Tagline */}
       <p
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'DM Sans', Arial, sans-serif",
           fontSize: "clamp(18px, 1.8vw, 22px)",
           fontWeight: 400,
-          color: "#9A9080",
+          color: "#B8B8C2",
           maxWidth: "520px",
           lineHeight: 1.7,
           marginBottom: "44px",
@@ -205,21 +233,21 @@ export default function Hero() {
         {personal.stats.map((s) => (
           <div key={s.label} style={{ textAlign: "center" }}>
             <div style={{
-              fontFamily: "'Cormorant SC', serif",
+              fontFamily: "'DM Sans', Arial, sans-serif",
               fontSize: "clamp(24px, 2.5vw, 34px)",
               fontWeight: 500,
-              color: "#C4965A",
+              color: "#FF4F9A",
               lineHeight: 1,
               marginBottom: "6px",
             }}>
               {s.value}
             </div>
             <div style={{
-              fontFamily: "'Cormorant SC', serif",
+              fontFamily: "'DM Sans', Arial, sans-serif",
               fontSize: "11px",
               fontWeight: 500,
               letterSpacing: "0.16em",
-              color: "#4A4640",
+              color: "#B8B8C2",
               textTransform: "uppercase",
             }}>
               {s.label}

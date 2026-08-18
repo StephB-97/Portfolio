@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { personal } from "@/data/content";
 
 const links = [
-  { id: "about",    label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills",   label: "Skills" },
-  { id: "contact",  label: "Contact" },
+  { id: "about",      label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects",   label: "Projects" },
+  { id: "skills",     label: "Skills" },
+  { id: "contact",    label: "Contact" },
 ];
 
 export default function Nav() {
@@ -33,8 +34,8 @@ export default function Nav() {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        background: scrolled ? "rgba(12,12,10,0.95)" : "transparent",
-        borderBottom: scrolled ? "1px solid #1C1C1A" : "1px solid transparent",
+        background: scrolled ? "rgba(11,11,13,0.94)" : "transparent",
+        borderBottom: scrolled ? "1px solid #2A2A30" : "1px solid transparent",
         backdropFilter: scrolled ? "blur(18px)" : "none",
         transition: "all 0.4s ease",
       }}
@@ -43,11 +44,11 @@ export default function Nav() {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         style={{
-          fontFamily: "'Cormorant SC', serif",
+          fontFamily: "'DM Sans', Arial, sans-serif",
           fontSize: "22px",
           fontWeight: 500,
           letterSpacing: "0.06em",
-          color: "#F0EDE6",
+          color: "#F7F7F8",
           background: "none",
           border: "none",
           cursor: "pointer",

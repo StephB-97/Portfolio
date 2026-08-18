@@ -3,4 +3,5 @@ node_modules/
 .env
 .env.local
 *.pdf
+!public/*.pdf
 .DS_Store

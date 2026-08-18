@@ -9,7 +9,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      style={{ padding: "100px 52px", borderBottom: "1px solid #1A1A18" }}
+      style={{ padding: "110px 52px", borderBottom: "1px solid #2A2A30" }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         {/* Header */}
@@ -22,7 +22,7 @@ export default function Skills() {
             <span className="section-divider" />
             <span>Tech Stack</span>
           </div>
-          <h2 style={{ fontSize: "clamp(34px, 3.5vw, 50px)", fontWeight: 500, letterSpacing: "-0.01em", color: "#F0EDE6" }}>
+          <h2 style={{ fontSize: "clamp(34px, 3.5vw, 50px)", fontWeight: 600, letterSpacing: "-0.01em", color: "#F7F7F8" }}>
             Technical Capabilities
           </h2>
         </div>
@@ -41,14 +41,14 @@ export default function Skills() {
           >
             <span
               style={{
-                fontFamily: "'Cormorant SC', serif",
+                fontFamily: "'DM Sans', Arial, sans-serif",
                 fontSize: "12px", letterSpacing: "0.14em",
-                color: "#C4965A", textTransform: "uppercase",
+                color: "#F7F7F8", textTransform: "none",
               }}
             >
               {s.category}
             </span>
-            <span style={{ fontSize: "19px", fontWeight: 400, color: "#908878", lineHeight: 1.7 }}>
+            <span style={{ fontSize: "17px", fontWeight: 400, color: "#B8B8C2", lineHeight: 1.7 }}>
               {s.items}
             </span>
           </div>

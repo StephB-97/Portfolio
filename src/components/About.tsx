@@ -9,7 +9,7 @@ export default function About() {
   return (
     <section
       id="about"
-      style={{ padding: "100px 52px", borderBottom: "1px solid #1A1A18" }}
+      style={{ padding: "110px 52px", borderBottom: "1px solid #2A2A30" }}
     >
       <div
         style={{
@@ -32,52 +32,26 @@ export default function About() {
               style={{
                 fontSize: "clamp(34px, 3.5vw, 50px)",
                 fontWeight: 300, lineHeight: 1.2,
-                letterSpacing: "-0.01em", color: "#F0EDE6",
+                letterSpacing: "-0.01em", color: "#F7F7F8",
               }}
             >
-              Systems that are correct under pressure — that's the standard I build to.
+              Systems that are correct under pressure — that&rsquo;s the standard I build to.
             </h2>
           </div>
         </div>
 
-        {/* Right — bio + stats */}
+        {/* Right — bio */}
         <div
           ref={setRef("about-body")}
           className={`reveal delay-1 ${visible["about-body"] ? "visible" : ""}`}
           style={{ paddingTop: "52px" }}
         >
-          <p style={{ fontSize: "19px", fontWeight: 300, lineHeight: 1.95, color: "#787060", marginBottom: "22px" }}>
+          <p style={{ fontSize: "19px", fontWeight: 400, lineHeight: 1.8, color: "#B8B8C2", marginBottom: "22px" }}>
             {personal.bio1}
           </p>
-          <p style={{ fontSize: "19px", fontWeight: 300, lineHeight: 1.95, color: "#787060", marginBottom: "48px" }}>
+          <p style={{ fontSize: "19px", fontWeight: 400, lineHeight: 1.8, color: "#B8B8C2" }}>
             {personal.bio2}
           </p>
-
-          {/* Stats */}
-          <div style={{ display: "flex", gap: "52px" }}>
-            {personal.stats.map(({ value, label }) => (
-              <div key={label}>
-                <div
-                  style={{
-                    fontSize: "54px", fontWeight: 300,
-                    color: "#C4965A", lineHeight: 1, letterSpacing: "-0.02em",
-                  }}
-                >
-                  {value}
-                </div>
-                <div
-                  style={{
-                    fontFamily: "'Cormorant SC', serif",
-                    fontSize: "10px", letterSpacing: "0.16em",
-                    color: "#484440", marginTop: "8px",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

@@ -15,9 +15,9 @@ export default function Footer() {
     >
       <span
         style={{
-          fontFamily: "'Cormorant SC', serif",
+          fontFamily: "'DM Sans', Arial, sans-serif",
           fontSize: "18px", fontWeight: 500,
-          letterSpacing: "0.06em", color: "#2A2820",
+          letterSpacing: "0.06em", color: "#2A2A30",
         }}
       >
         {personal.initials}
@@ -25,8 +25,8 @@ export default function Footer() {
 
       <span
         style={{
-          fontFamily: "'Cormorant SC', serif",
-          fontSize: "10px", letterSpacing: "0.14em", color: "#262420",
+          fontFamily: "'DM Sans', Arial, sans-serif",
+          fontSize: "12px", letterSpacing: "0.04em", color: "#8F8F9B",
         }}
       >
         © {new Date().getFullYear()} · {personal.name}
@@ -44,13 +44,13 @@ export default function Footer() {
             target="_blank"
             rel="noreferrer"
             style={{
-              fontFamily: "'Cormorant SC', serif",
+              fontFamily: "'DM Sans', Arial, sans-serif",
               fontSize: "11px", letterSpacing: "0.12em",
-              color: "#383530", textDecoration: "none",
+              color: "#8F8F9B", textDecoration: "none",
               transition: "color 0.2s",
             }}
-            onMouseEnter={(e) => ((e.target as HTMLAnchorElement).style.color = "#C4965A")}
-            onMouseLeave={(e) => ((e.target as HTMLAnchorElement).style.color = "#383530")}
+            onMouseEnter={(e) => ((e.target as HTMLAnchorElement).style.color = "#FF4F9A")}
+            onMouseLeave={(e) => ((e.target as HTMLAnchorElement).style.color = "#8F8F9B")}
           >
             {label}
           </a>
