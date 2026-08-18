@@ -219,12 +219,10 @@ export default function Hero() {
       {/* Stats row */}
       <div
         style={{
-          position: "absolute",
-          bottom: "44px",
-          left: "52px",
-          right: "52px",
+          marginTop: "56px",
           display: "flex",
           justifyContent: "center",
+          flexWrap: "wrap",
           gap: "clamp(32px, 6vw, 80px)",
           opacity: mounted ? 1 : 0,
           transition: "opacity 1s ease 1s",
