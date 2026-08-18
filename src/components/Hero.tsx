@@ -64,7 +64,7 @@ export default function Hero() {
       id="hero"
       style={{
         minHeight: "100vh",
-        padding: "0 52px",
+        padding: "82px 52px 0",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
