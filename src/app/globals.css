@@ -41,6 +41,18 @@ body { background: var(--canvas); color: var(--text); font-family: "DM Sans", Ar
 @keyframes terminal-fall { from { transform: translateY(0); } to { transform: translateY(30%); } }
 @media (prefers-reduced-motion: reduce) { .terminal-column { animation: none; } }
 
+.nav-links-desktop { display: flex; align-items: center; gap: 44px; }
+.nav-desktop-only { display: inline-block; }
+.nav-toggle { display: none; }
+.nav-mobile-panel { display: none; }
+
+@media (max-width: 760px) {
+  .nav-links-desktop { display: none; }
+  .nav-desktop-only { display: none; }
+  .nav-toggle { display: flex; align-items: center; justify-content: center; }
+  .nav-mobile-panel.is-open { display: flex; }
+}
+
 @layer components {
   .nav-link { font-family: "DM Sans", Arial, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); background: none; border: none; cursor: pointer; transition: color 0.25s; }
   .nav-link:hover { color: var(--accent); }
