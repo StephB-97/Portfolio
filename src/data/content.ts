@@ -14,12 +14,12 @@ export const personal = {
   photo: "/profile.jpg",
   github: "https://github.com/StephB-97",
   linkedin: "https://www.linkedin.com/in/stephanie-bernades/",
-  resume: "/Resume_Stephanie_Bernades_Grad2027.pdf",
+  resume: "/Resume-Stephanie-Bernades-Intern2027.pdf",
   email: "sbernades1011@gmail.com",
   stats: [
     { value: "3", label: "Engineering Roles" },
     { value: "2",  label: "Cloud Native Projects" },
-    { value: "Spring 2027",  label: "Expected Graduation" },
+    { value: "Dec 2027",  label: "Expected Graduation" },
   ],
 };
 
@@ -27,7 +27,7 @@ export const education = {
   school: "Hunter College, CUNY",
   degree: "Bachelor of Arts, Computer Science",
   location: "New York City, NY",
-  dates: "Expected: Spring 2027",
+  dates: "Expected: December 2027",
   coursework: "Data Structures & Algorithms · Database Management · Practical Web Development (MERN, Docker, CI/CD)",
 };
 
