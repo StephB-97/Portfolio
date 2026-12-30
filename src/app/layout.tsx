@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://bernadesportfolio.vercel.app";
+const siteUrl = "https://bernades-portfolio.vercel.app";
 const title = "Stephanie Bernades — Software Engineer";
 const description =
-  "CS student at Hunter College, CUNY. Backend engineer focused on cloud infrastructure & distributed systems.";
+  "CS student at Hunter College, CUNY. Backend-focused software engineer working with Python, AWS, and data pipelines.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

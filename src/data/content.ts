@@ -8,61 +8,70 @@ export const personal = {
   role: "Backend-Focused Software Engineer",
   location: "New York City",
   university: "Hunter College, CUNY",
-  tagline: "Computer Science student building cloud-native systems, event-driven data pipelines, and full-stack applications.",
-  bio1: "I build backend systems designed for environments where reliability isn't optional — serverless event-driven pipelines, cloud infrastructure automation, and data layers that handle real financial workloads. I placed 1st at a Deutsche Bank hackathon building a credit score POC with predictive analytics, and I care about systems that are correct, auditable, and built to scale beyond the prototype.",
-  bio2: "My strengths are Python, AWS, backend and API development, and turning complex operational workflows into testable, maintainable software. Through internships, coursework, and personal projects, I have worked with React, Next.js, TypeScript, PostgreSQL, Docker, CI/CD, and infrastructure as code.",
+  tagline: "Computer Science student building data pipelines, cloud infrastructure, and backend APIs.",
+  bio1: "I'm a Computer Science student at Hunter College with two software engineering internships. At Progyny, I planned a healthcare data pipeline's migration to Dagster and built its first asset and job. At Tradeweb, I proposed a data-quality console and helped build its Python API, database changelogs, and cloud infrastructure from an empty repository.",
+  bio2: "I work mainly in Python and AWS, and I care about software that is tested, traceable, and easy for the next engineer to pick up. I also won 1st place at the 2024 Deutsche Bank Hackathon, where I built the Streamlit frontend for a credit-score proof of concept. Before my internships, I taught technology to grades 1–8 in English and Spanish.",
   photo: "/profile.jpg",
   github: "https://github.com/StephB-97",
   linkedin: "https://www.linkedin.com/in/stephanie-bernades/",
   resume: "/Resume-Stephanie-Bernades-Intern2027.pdf",
   email: "sbernades1011@gmail.com",
   stats: [
-    { value: "3", label: "Engineering Roles" },
-    { value: "2",  label: "Cloud Native Projects" },
-    { value: "Dec 2027",  label: "Expected Graduation" },
+    { value: "2", label: "Software Engineering Internships" },
+    { value: "1st Place", label: "Deutsche Bank Hackathon 2024" },
+    { value: "Dec 2027", label: "Expected Graduation" },
   ],
 };
 
 export const education = {
-  school: "Hunter College, CUNY",
-  degree: "Bachelor of Arts, Computer Science",
+  school: "Hunter College – The City University of New York",
+  degree: "Bachelor of Arts in Computer Science",
   location: "New York City, NY",
-  dates: "Expected: December 2027",
-  coursework: "Data Structures & Algorithms · Database Management · Practical Web Development (MERN, Docker, CI/CD)",
+  dates: "Expected Dec 2027",
+  coursework: "Data Structures · Databases · Matrix Algebra · Cloud Computing · LLM Foundations & AI Safety · Operating Systems · CS Theory · Web Development",
 };
 
 export const experience = [
   {
-    role: "Software Engineering Intern, Revenue Operations",
-    company: "Progyny, Inc.",
+    role: "Software Engineering Intern",
+    company: "Progyny",
     location: "New York City, NY",
-    dates: "Jun 2026 – August 2026",
+    dates: "Jun 2026 – Aug 2026",
+    tech: "Python, Dagster, Apache Airflow, AWS (S3, ECR), Pydantic, pytest, GitHub Actions",
     bullets: [
-      "Reverse-engineered a daily encrypted eligibility pipeline on Airflow, AWS S3, and Salesforce, then authored a stakeholder-reviewed spec for its event-driven Dagster migration, covering idempotency, retries, file ordering, security, and monitoring.",
-      "Translated the architecture into 10+ Jira stories with dependencies, acceptance criteria, and failure scenarios, enabling cross-functional engineers to continue without repeating discovery.",
-      "Built a reusable Python/Dagster foundation in an enterprise monorepo with 6 environment-configurable controls and reusable S3 resources; validated against 800+ automated tests, CI/security checks, and a successful development deployment.",
-      "Implemented a Dagster asset and sensor for latest-file detection and stale-run prevention, plus secure in-memory PGP decryption, CSV parsing, and validation of 3 required fields, establishing a protected ingestion path without persisting decrypted data.",
+      "Translated an existing daily healthcare data pipeline into a Dagster migration specification, adding new reliability features, including error handling and prevention of stale-file and duplicate file processing; refined through team design reviews and scoped into 10 implementation stories with a senior engineer.",
+      "Extended existing AWS S3 configuration code in a shared Python monorepo with environment-specific settings, enabling the pipeline to run unchanged across DEV and PROD, and deployed it to DEV through CI/CD with QA verification.",
+      "Developed the pipeline’s first Dagster asset and job with typed configuration, file-traceability metadata and six automated tests, refining it through code review and delivering a working foundation for the remaining migration work.",
     ],
   },
   {
-    role: "Software Engineering Intern, Technology Development",
-    company: "Tradeweb Markets LLC (ICD)",
+    role: "Software Engineering Intern",
+    company: "Tradeweb",
     location: "New York City, NY",
     dates: "Jun 2025 – Aug 2025",
+    tech: "Python, AWS Lambda, Liquibase, Pulumi",
     bullets: [
-      "Architected a serverless validation engine using AWS Lambda and EventBridge to automate financial cross-checks on live settlement data, reducing manual data quality issues by 68%.",
-      "Engineered a full-stack React/Python Admin Console backed by PostgreSQL and AWS RDS, eliminating direct database access for staff and strengthening data governance.",
-      "Integrated Liquibase into Pulumi IaC for auditable schema versioning on Amazon Aurora, enforced via GitHub Actions CI/CD.",
+      "Investigated a transaction workflow where data errors required manual database corrections, identifying human error as the main cause, and authored an architecture proposal for a data-quality console that lets staff resolve flagged records without direct database access.",
+      "Built the console’s codebase from an empty repository in collaboration with the team, developing a code-reviewed Python AWS Lambda API and Liquibase changelogs to version schema changes and manage database permissions, creating a controlled, auditable data layer.",
+      "Provisioned the console’s initial cloud infrastructure with Pulumi, leaving the database, architecture, and API in place for the next phase of data ingestion and testing.",
     ],
   },
   {
-    role: "Front End Apprentice",
-    company: "Bassaar",
-    location: "Ciudad de Panamá, Panama",
-    dates: "Jun 2023 – Aug 2023",
+    role: "Technology Teacher",
+    company: "Explorers Christian Academy",
+    location: "Panama City, Panama",
+    dates: "Jan 2021 – Dec 2021",
+    tech: "",
     bullets: [
-      "Built React components from Figma designs and integrated RESTful APIs, syncing views with live backend financial records.",
+      "Taught Cambridge CS curriculum, grades 1–8, in English and Spanish.",
     ],
+  },
+];
+
+export const awards = [
+  {
+    title: "1st place, Deutsche Bank Hackathon 2024",
+    desc: "Built the Streamlit frontend for a credit-score proof of concept backed by a teammate-built ML model; placed 1st of 5 teams.",
   },
 ];
 
@@ -76,18 +85,27 @@ export const certifications: Certification[] = [
   
 ];
 
-export const projects = [
+type Project = {
+  title: string;
+  status?: string;
+  desc: string;
+  tags: string[];
+  liveDemo: string;
+  github: string;
+};
+
+export const projects: Project[] = [
   {
     title: "Portfolio Management Dashboard",
-    desc: "Full-stack investment platform with real-time market data, AI-powered news sentiment analysis (VADER NLP), event-driven portfolio intelligence across 5 financial event categories, and Modern Portfolio Theory optimization. Persistent user data on AWS DynamoDB with Firebase auth.",
+    desc: "Personal project, Summer 2024. A Streamlit investment dashboard with real-time market data, rule-based sentiment analysis using VADER NLP across 5 financial categories, and a SciPy-based Modern Portfolio Theory optimizer, backed by AWS DynamoDB and Firebase.",
     tags: ["Python", "Streamlit", "AWS DynamoDB", "Firebase", "VADER NLP", "SciPy", "yFinance", "Plotly"],
     liveDemo: "https://portfolio-management-dashboard.streamlit.app",
     github: "https://github.com/StephB-97/Portfolio-Management-Dashboard",
   },
   {
-    title: "PawPals",
-    desc: "Pet social discovery platform with swipe-based and map-based matching, AI-generated pet profiles, and community events. Built with a Next.js frontend, FastAPI AI microservice, PostgreSQL + PostGIS for geospatial queries, and Redis caching — containerized with Docker and deployed on Vercel + AWS.",
-    tags: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "OpenAI API", "Docker", "Redis", "Mapbox"],
+    title: "PawPals Web Application",
+    desc: "Class project, Spring 2025. A dog playdate web app built by a four-person team. I built the backend API routes: TypeScript and Next.js CRUD endpoints for owner and pet profiles, a Clerk authentication webhook, and Prisma and Redis client integration.",
+    tags: ["TypeScript", "Next.js", "Clerk", "Prisma", "Redis"],
     liveDemo: "https://paw-pals-app.vercel.app",
     github: "https://github.com/StephB-97/PawPals-App",
   },
@@ -98,35 +116,27 @@ export const projects = [
     liveDemo: "https://rentals-app-tzkl.onrender.com/",
     github: "https://github.com/StephB-97/Rentals-App",
   },
-  {
-    title: "Real-Time Market Data Pipeline",
-    status: "Coming Soon",
-    desc: "A scaled-down simulation of real-time market data infrastructure used across institutional trading and risk systems. It ingests live tick data, aggregates OHLC price bars with windowed stream processing, and distributes updates to a live dashboard while preserving idempotency and fault tolerance. Built to explore event-driven ingestion, exactly-once processing, and resilient consumers at a smaller scale.",
-    tags: ["Kafka", "Java", "Kafka Streams", "TimescaleDB", "WebSockets", "React"],
-    liveDemo: "",
-    github: "",
-  },
 ];
 
 export const skills = [
   {
-    category: "Systems & Backend",
-    items: "Python · Node.js · FastAPI · REST APIs · Event-Driven Architecture"
+    category: "Languages (proficient)",
+    items: "Python · C++",
   },
   {
-    category: "Cloud Infrastructure",
-    items: "AWS (Lambda · DynamoDB · RDS · EventBridge) · Docker · Pulumi · GitHub Actions · Vercel"
+    category: "Languages (familiar)",
+    items: "HTML · CSS · JavaScript · TypeScript · SQL · Java",
   },
   {
-    category: "Data & Intelligence",
-    items: "PostgreSQL · PostGIS · Redis · MongoDB · Pandas · VADER NLP · SciPy (MPT)"
+    category: "Cloud & DevOps",
+    items: "AWS (S3 · Lambda) · Docker · GitHub Actions · CI/CD",
   },
   {
-    category: "Frontend & Visualization",
-    items: "React · Next.js · TypeScript · Tailwind CSS · Plotly · Streamlit"
+    category: "Tools",
+    items: "Git · GitHub · Jira",
   },
   {
-    category: "Languages",
-    items: "Python · TypeScript · JavaScript (ES6) · SQL · C++ · HTML/CSS"
+    category: "Spoken Languages",
+    items: "English (native level) · Spanish (native)",
   },
 ];
